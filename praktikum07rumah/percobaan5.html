@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 5 — Daftar Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="exercise-shell">
+    <header class="page-header exercise-header"><a class="brand" href="index.html"><span class="brand-mark">07</span><span>Praktikum <strong>JavaScript</strong></span></a><a class="back-link" href="index.html">← Semua percobaan</a></header>
+    <main class="exercise-main">
+      <div class="exercise-intro"><p class="eyebrow">PERCOBAAN 05 · DOM &amp; EVENT</p><h1>Daftar mahasiswa</h1><p>Tambahkan nama ke daftar. Setiap nama memiliki tombol Hapus yang dibuat bersama elemennya.</p></div>
+      <section class="demo-card" aria-labelledby="demo-title">
+        <p class="demo-label">Kelola daftar</p>
+        <h2 class="demo-title" id="demo-title">Mahasiswa</h2>
+        <form id="formMahasiswa" novalidate>
+          <label class="input-label" for="nama">Nama mahasiswa</label>
+          <div class="form-actions">
+            <input class="text-input" id="nama" type="text" placeholder="Contoh: Andi" autocomplete="off">
+            <button class="button button-primary" type="submit">Tambah <span aria-hidden="true">+</span></button>
+          </div>
+        </form>
+        <p class="result" id="pesan" aria-live="polite"></p>
+        <ul class="student-list" id="daftar" aria-label="Daftar mahasiswa"></ul>
+      </section>
+    </main>
+    <footer class="exercise-footer">Nama kosong ditolak. Tombol Hapus menghapus nama yang dipilih saja.</footer>
+  </div>
+  <script>
+    const inputNama = document.getElementById("nama");
+    const daftar = document.getElementById("daftar");
+    const pesan = document.getElementById("pesan");
+
+    function tambahMahasiswa() {
+      const nama = inputNama.value.trim();
+      if (nama === "") {
+        pesan.textContent = "Nama wajib diisi sebelum ditambahkan.";
+        pesan.classList.add("is-error");
+        inputNama.focus();
+        return;
+      }
+
+      const item = document.createElement("li");
+      item.className = "student-item";
+      const teksNama = document.createElement("span");
+      teksNama.textContent = nama;
+
+      const tombolHapus = document.createElement("button");
+      tombolHapus.type = "button";
+      tombolHapus.className = "remove-button";
+      tombolHapus.textContent = "Hapus";
+      tombolHapus.setAttribute("aria-label", "Hapus " + nama);
+      tombolHapus.addEventListener("click", function () {
+        item.remove();
+      });
+
+      item.appendChild(teksNama);
+      item.appendChild(tombolHapus);
+      daftar.appendChild(item);
+      pesan.textContent = "";
+      pesan.classList.remove("is-error");
+      inputNama.value = "";
+      inputNama.focus();
+    }
+
+    document.getElementById("formMahasiswa").addEventListener("submit", function (event) {
+      event.preventDefault();
+      tambahMahasiswa();
+    });
+  </script>
+</body>
+</html>

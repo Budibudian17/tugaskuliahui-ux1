@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Mandiri — Form Penilaian Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="exercise-shell">
+    <header class="page-header exercise-header"><a class="brand" href="index.html"><span class="brand-mark">07</span><span>Praktikum <strong>JavaScript</strong></span></a><a class="back-link" href="index.html">← Semua percobaan</a></header>
+    <main class="exercise-main">
+      <div class="exercise-intro"><p class="eyebrow">LATIHAN MANDIRI · FORM PENILAIAN</p><h1>Proses nilai mahasiswa</h1><p>Masukkan nama dan nilai 0–100 untuk melihat status kelulusan. Nilai minimal 60 dinyatakan lulus.</p></div>
+      <section class="demo-card" aria-labelledby="form-title">
+        <p class="demo-label">Data mahasiswa</p>
+        <h2 class="demo-title" id="form-title">Input penilaian</h2>
+        <form id="formNilai" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label class="input-label" for="nama">Nama mahasiswa</label>
+              <input class="text-input" id="nama" name="nama" type="text" placeholder="Contoh: Andi" autocomplete="name">
+            </div>
+            <div class="field">
+              <label class="input-label" for="nilai">Nilai (0–100)</label>
+              <input class="text-input" id="nilai" name="nilai" type="number" min="0" max="100" step="any" placeholder="Contoh: 85" inputmode="decimal">
+            </div>
+          </div>
+          <button class="button button-primary" type="submit">Proses Nilai <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="score-result" id="hasil" aria-live="polite" aria-atomic="true" hidden>
+          <span class="score-icon" id="ikon" aria-hidden="true"></span>
+          <p id="pesanHasil"></p>
+        </div>
+      </section>
+    </main>
+    <footer class="exercise-footer">Validasi nama, nilai wajib diisi, dan rentang nilai 0–100.</footer>
+  </div>
+  <script>
+    const formNilai = document.getElementById("formNilai");
+    const inputNama = document.getElementById("nama");
+    const inputNilai = document.getElementById("nilai");
+    const hasil = document.getElementById("hasil");
+    const ikon = document.getElementById("ikon");
+    const pesanHasil = document.getElementById("pesanHasil");
+
+    function tentukanStatus(nilai) {
+      return nilai >= 60 ? "Lulus" : "Tidak Lulus";
+    }
+
+    function tampilkanHasil(pesan, tipe) {
+      hasil.hidden = false;
+      hasil.classList.toggle("is-error", tipe === "error");
+      hasil.classList.toggle("is-fail", tipe === "fail");
+      ikon.textContent = tipe === "error" ? "!" : tipe === "fail" ? "×" : "✓";
+      pesanHasil.textContent = pesan;
+    }
+
+    formNilai.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const nama = inputNama.value.trim();
+      const nilaiInput = inputNilai.value.trim();
+
+      if (nama === "") {
+        tampilkanHasil("Nama wajib diisi.", "error");
+        inputNama.focus();
+        return;
+      }
+
+      if (nilaiInput === "") {
+        tampilkanHasil("Nilai wajib diisi.", "error");
+        inputNilai.focus();
+        return;
+      }
+
+      const nilai = Number(nilaiInput);
+      if (!Number.isFinite(nilai) || nilai < 0 || nilai > 100) {
+        tampilkanHasil("Nilai harus berada pada rentang 0–100.", "error");
+        inputNilai.focus();
+        return;
+      }
+
+      const status = tentukanStatus(nilai);
+      tampilkanHasil(nama + " — " + nilai + " — " + status, status === "Lulus" ? "pass" : "fail");
+    });
+  </script>
+</body>
+</html>

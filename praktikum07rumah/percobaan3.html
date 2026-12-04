@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 3 — Mengubah Tampilan dengan DOM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="exercise-shell">
+    <header class="page-header exercise-header"><a class="brand" href="index.html"><span class="brand-mark">07</span><span>Praktikum <strong>JavaScript</strong></span></a><a class="back-link" href="index.html">← Semua percobaan</a></header>
+    <main class="exercise-main">
+      <div class="exercise-intro"><p class="eyebrow">PERCOBAAN 03 · DOM &amp; EVENT</p><h1>Mengubah tampilan</h1><p>Ambil elemen berdasarkan ID, lalu perbarui teks dan warna judul melalui JavaScript.</p></div>
+      <section class="demo-card" aria-labelledby="judul">
+        <p class="demo-label">Sebelum diklik</p>
+        <h2 class="demo-title" id="judul">Selamat Datang</h2>
+        <button class="button button-primary" id="btnUbah" type="button">Ubah Tampilan <span aria-hidden="true">→</span></button>
+      </section>
+    </main>
+    <footer class="exercise-footer">Klik tombol untuk mengubah judul menjadi “Belajar DOM JavaScript” berwarna biru.</footer>
+  </div>
+  <script>
+    function ubahTampilan() {
+      const judul = document.getElementById("judul");
+      judul.textContent = "Belajar DOM JavaScript";
+      judul.style.color = "blue";
+    }
+
+    document.getElementById("btnUbah").addEventListener("click", ubahTampilan);
+  </script>
+</body>
+</html>

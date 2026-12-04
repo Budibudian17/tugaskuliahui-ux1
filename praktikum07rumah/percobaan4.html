@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 4 — Input dan Sapaan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="exercise-shell">
+    <header class="page-header exercise-header"><a class="brand" href="index.html"><span class="brand-mark">07</span><span>Praktikum <strong>JavaScript</strong></span></a><a class="back-link" href="index.html">← Semua percobaan</a></header>
+    <main class="exercise-main">
+      <div class="exercise-intro"><p class="eyebrow">PERCOBAAN 04 · INPUT &amp; EVENT</p><h1>Sapaan personal</h1><p>Event <code>input</code> berjalan setiap kali isi kolom berubah, jadi sapaan diperbarui saat kamu mengetik.</p></div>
+      <section class="demo-card" aria-labelledby="demo-title">
+        <p class="demo-label">Form sapaan</p>
+        <h2 class="demo-title" id="demo-title">Siapa namamu?</h2>
+        <label class="input-label" for="nama">Nama</label>
+        <input class="text-input" id="nama" type="text" placeholder="Contoh: Andi" autocomplete="given-name">
+        <p class="result" id="pesan" aria-live="polite">Silakan isi nama.</p>
+      </section>
+    </main>
+    <footer class="exercise-footer">Coba hapus nama setelah mengetik untuk melihat pesan awal kembali.</footer>
+  </div>
+  <script>
+    const inputNama = document.querySelector("#nama");
+    const pesan = document.querySelector("#pesan");
+
+    function tampilkanSapaan() {
+      const nama = inputNama.value.trim();
+      pesan.textContent = nama === "" ? "Silakan isi nama." : "Halo, " + nama + "!";
+    }
+
+    inputNama.addEventListener("input", tampilkanSapaan);
+  </script>
+</body>
+</html>

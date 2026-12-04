@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 1 — Function Sederhana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="exercise-shell">
+    <header class="page-header exercise-header"><a class="brand" href="index.html"><span class="brand-mark">07</span><span>Praktikum <strong>JavaScript</strong></span></a><a class="back-link" href="index.html">← Semua percobaan</a></header>
+    <main class="exercise-main">
+      <div class="exercise-intro"><p class="eyebrow">PERCOBAAN 01 · FUNCTION</p><h1>Function sederhana</h1><p>Function <code>salam()</code> menyimpan instruksi sapaan dan dijalankan saat tombol ditekan.</p></div>
+      <section class="demo-card" aria-labelledby="demo-title">
+        <p class="demo-label">Coba sendiri</p>
+        <h2 class="demo-title" id="demo-title">Siap belajar?</h2>
+        <p class="demo-copy">Klik tombol untuk memanggil function salam dan menampilkan pesan.</p>
+        <button class="button button-primary" id="btnSalam" type="button">Tampilkan Salam <span aria-hidden="true">→</span></button>
+      </section>
+    </main>
+    <footer class="exercise-footer">Function tanpa parameter · Klik tombol untuk menjalankannya.</footer>
+  </div>
+  <script>
+    function salam() {
+      alert("Selamat belajar JavaScript!");
+    }
+
+    document.getElementById("btnSalam").addEventListener("click", salam);
+  </script>
+</body>
+</html>
